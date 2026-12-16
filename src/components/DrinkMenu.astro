@@ -5,11 +5,32 @@ interface Props { locale: MenuLocale }
 const { locale } = Astro.props;
 const language = languages.find(language => language.code === locale)!;
 const { copy, sections, options, decafPrice, formatPrice } = getMenu(locale);
+const menuUrl = 'https://marketmay.com' + language.href;
+const menuJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  '@id': menuUrl + '#menu',
+  name: copy.title,
+  description: copy.description,
+  url: menuUrl,
+  inLanguage: language.tag,
+  hasMenuSection: sections.map(section => ({
+    '@type': 'MenuSection',
+    name: section.name,
+    hasMenuItem: section.items.map(item => ({
+      '@type': 'MenuItem',
+      name: item.name,
+      ...(item.detail ? { description: item.detail } : {}),
+      offers: { '@type': 'Offer', price: item.price, priceCurrency: 'KRW' },
+    })),
+  })),
+};
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={language.tag}>
   <Fragment slot="head">
     {languages.map(language => <link rel="alternate" hreflang={language.tag} href={'https://marketmay.com' + language.href} />)}
     <link rel="alternate" hreflang="x-default" href="https://marketmay.com/menu/" />
+    <script type="application/ld+json" set:html={JSON.stringify(menuJsonLd)} />
   </Fragment>
   <main class={`menu-page menu-page-${locale}`}>
     <header class="menu-header">

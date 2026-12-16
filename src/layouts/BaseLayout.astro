@@ -32,7 +32,8 @@ const localBusiness = {
   image: absoluteOgImage,
   priceRange: '₩₩',
   servesCuisine: ['커피', '브런치', '베이커리'],
-  hasMenu: `${siteUrl}/menu`,
+  hasMenu: `${siteUrl}/menu/`,
+  hasMap: info.naverPlace,
   currenciesAccepted: 'KRW',
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: '주차', value: info.amenities.parking },
@@ -64,6 +65,7 @@ const localBusiness = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/markdown" title="LLM-readable site summary" href="/llms.txt" />
     <slot name="head" />
 
     <!-- Favicons (멀티 사이즈/포맷 — Google 검색은 PNG를 가장 잘 인식) -->
