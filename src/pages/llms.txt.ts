@@ -29,6 +29,7 @@ const lines: string[] = [
   '## 페이지',
   '',
   '- [홈](https://marketmay.com/): 마켓메이 공식 홈페이지 (매장 정보·위치·FAQ)',
+  '- [로스터리](https://marketmay.com/roastery/): 직접 로스팅한 원두·드립백 소개와 구매 안내, 보관·추출 FAQ',
   '- [메뉴(한국어)](https://marketmay.com/menu/): 커피·음료·브런치·원두·드립백 메뉴와 가격',
   '- [Menu (English)](https://marketmay.com/menu/en/): English menu and prices',
   '- [사이트맵](https://marketmay.com/sitemap.xml): 전체 페이지 목록',

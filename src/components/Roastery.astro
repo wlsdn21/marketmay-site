@@ -24,6 +24,9 @@ const hasBeans = !!beans && beans.items.length > 0;
         ))}
       </ul>
     )}
+    <p class="roastery-more">
+      <a href="/roastery/">로스터리 자세히 보기</a>
+    </p>
   </div>
 </section>
 
@@ -79,6 +82,24 @@ const hasBeans = !!beans && beans.items.length > 0;
   color: var(--brand);
   font-weight: 600;
   white-space: nowrap;
+}
+.roastery-more {
+  margin: 28px 0 0;
+}
+.roastery-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+.roastery-more a:hover {
+  background: var(--brand);
+  color: #fff;
 }
 @media (max-width: 480px) {
   .roastery-list li { font-size: 13px; }

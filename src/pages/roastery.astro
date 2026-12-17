@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { info } from '../lib/data';
+import { getMenu } from '../lib/menu';
+
+const beans = getMenu('ko').sections.find(section => section.id === 'beans')!;
+const pageUrl = 'https://marketmay.com/roastery/';
+
+const faqs = [
+  {
+    q: '마켓메이 원두는 어떤 종류가 있나요?',
+    a: '매장에서 직접 로스팅한 리치블랙 원두(200g·1kg)와 디카페인 원두(200g)를 판매합니다. 드립백은 리치블랙 드립백과 디카페인 드립백을 8개입으로 준비하고 있습니다.',
+  },
+  {
+    q: '원두와 드립백은 어디서 살 수 있나요?',
+    a: '경상북도 구미시 남통동 공원로 22, 마켓메이 매장에서 직접 구매하실 수 있습니다. 재고와 구매 문의는 전화(054-457-5020)로 연락해 주세요.',
+  },
+  {
+    q: '드립백은 어떻게 추출하나요?',
+    a: '드립백 봉투를 뜯어 컵에 걸고, 90~95℃ 정도의 뜨거운 물을 2~3회에 나누어 150~200ml를 천천히 부어 주세요. 취향에 따라 물의 양과 농도를 조절하시면 됩니다.',
+  },
+  {
+    q: '원두는 어떻게 보관하는 게 좋나요?',
+    a: '직사광선과 습기를 피해 밀폐 용기에 담아 서늘한 곳에 보관해 주세요. 개봉 후에는 2~4주 이내에 드시는 것을 권장합니다.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="로스터리 | 구미 금오산 로스터리 카페 마켓메이 · 원두·드립백"
+  description="구미 금오산 카페 마켓메이의 로스터리. 매장에서 직접 로스팅한 리치블랙 원두·디카페인 원두와 드립백을 판매합니다. 리치블랙 원두 200g·1kg, 디카페인 원두 200g, 드립백 8개입."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  </Fragment>
+  <Header />
+  <main class="roastery-page">
+    <div class="container">
+      <header class="roastery-head">
+        <div class="label">ROASTERY</div>
+        <h1 class="roastery-title">로스터리</h1>
+        <p class="roastery-lead">금오산 아래에서 직접 원두를 로스팅합니다.</p>
+        <p class="roastery-intro">
+          마켓메이는 구미 금오산 공원로에 자리한 로스터리 카페입니다.
+          매장에서 직접 로스팅한 원두로 커피를 내리고, 같은 원두를 리치블랙 원두와 드립백으로도 만나보실 수 있습니다.
+          디카페인 원두와 드립백도 함께 준비하고 있습니다.
+        </p>
+      </header>
+
+      <section class="roastery-products" aria-labelledby="products-title">
+        <h2 id="products-title">원두 · 드립백</h2>
+        <ul class="product-list">
+          {beans.items.map(item => (
+            <li>
+              <span class="product-name">{item.name}</span>
+              <span class="product-price">{item.price.toLocaleString('ko-KR')}원</span>
+            </li>
+          ))}
+        </ul>
+        <p class="product-note">가격은 사전 공지 없이 변동될 수 있습니다. 매장에서 직접 구매하실 수 있으며, 재고·구매 문의는 전화로 연락해 주세요.</p>
+      </section>
+
+      <section class="roastery-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">원두 · 드립백 선택 가이드</h2>
+        <div class="guide-grid">
+          <article>
+            <h3>리치블랙 원두</h3>
+            <p>매장에서 직접 로스팅한 원두로, 200g과 1kg 두 가지 크기로 판매합니다. 집에서 에스프레소나 핸드드립으로 즐기기 좋습니다.</p>
+          </article>
+          <article>
+            <h3>디카페인 원두</h3>
+            <p>카페인 부담을 줄이고 싶은 날에도 커피를 즐길 수 있도록 디카페인 원두(200g)와 디카페인 드립백을 준비하고 있습니다.</p>
+          </article>
+          <article>
+            <h3>드립백 8개입</h3>
+            <p>컵과 뜨거운 물만 있으면 간편하게 마켓메이 커피를 즐길 수 있는 드립백입니다. 리치블랙과 디카페인 두 가지로 만나보세요.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="roastery-info" aria-labelledby="info-title">
+        <h2 id="info-title">매장 안내</h2>
+        <dl>
+          <div><dt>주소</dt><dd>{info.address}</dd></div>
+          <div><dt>전화</dt><dd><a href={`tel:${info.phone.replace(/-/g, '')}`}>{info.phone}</a></dd></div>
+          <div><dt>영업시간</dt><dd>{info.hours.weekday}</dd></div>
+          <div><dt>휴무</dt><dd>{info.hours.closed}</dd></div>
+          <div><dt>주차</dt><dd>매장 앞 무료 주차 6대 (만차 시 금오산 제2·제3주차장 이용)</dd></div>
+        </dl>
+        <p class="roastery-links">
+          <a href="/menu/#beans">메뉴·가격 보기</a>
+          <a href="/#location">오시는 길</a>
+        </p>
+      </section>
+
+      <section class="roastery-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <dl>
+          {faqs.map(item => (
+            <div>
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .roastery-page {
+    padding: clamp(48px, 8vw, 96px) 0 clamp(72px, 10vw, 120px);
+  }
+  .roastery-page .container {
+    max-width: 820px;
+  }
+  .roastery-head {
+    text-align: center;
+    margin-bottom: clamp(48px, 7vw, 72px);
+  }
+  .roastery-title {
+    font-size: clamp(36px, 6vw, 56px);
+    color: var(--brand);
+    margin: 8px 0 18px;
+  }
+  .roastery-lead {
+    font-size: clamp(16px, 2.4vw, 19px);
+    font-weight: 600;
+    margin: 0 auto 16px;
+  }
+  .roastery-intro {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--text-mute);
+    font-size: 15px;
+    line-height: 1.9;
+    word-break: keep-all;
+  }
+  .roastery-page section {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  .roastery-page h2 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    color: var(--brand);
+    margin-bottom: 20px;
+  }
+  .product-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .product-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .product-price {
+    color: var(--brand);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .product-note {
+    margin: 16px 0 0;
+    color: var(--text-mute);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .guide-grid article {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .guide-grid h3 {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .guide-grid p {
+    margin: 0;
+    color: var(--text-mute);
+    font-size: 13px;
+    line-height: 1.75;
+    word-break: keep-all;
+  }
+  .roastery-info dl,
+  .roastery-faq dl {
+    margin: 0;
+  }
+  .roastery-info dl > div {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .roastery-info dt {
+    flex: 0 0 80px;
+    color: var(--text-mute);
+  }
+  .roastery-info dd {
+    margin: 0;
+  }
+  .roastery-info dd a {
+    color: var(--brand);
+  }
+  .roastery-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 0;
+  }
+  .roastery-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 14px;
+  }
+  .roastery-faq dl > div {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .roastery-faq dt {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .roastery-faq dt::before {
+    content: 'Q. ';
+    color: var(--brand);
+  }
+  .roastery-faq dd {
+    margin: 0;
+    color: var(--text-mute);
+    font-size: 14px;
+    line-height: 1.75;
+    word-break: keep-all;
+  }
+  @media (max-width: 640px) {
+    .guide-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
