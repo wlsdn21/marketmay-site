@@ -14,8 +14,11 @@ npm run preview  # production 빌드 미리보기
 ## 콘텐츠 수정
 
 - 가게 정보: `src/data/info.yaml` (이름, 주소, 영업시간, 전화, 인스타, 3층 구조, 카카오맵 키)
-- 메뉴: `src/data/menu.yaml`
+- 메뉴: `src/data/menu.yaml` / 웹 메뉴: `src/data/drinks.json`, `src/data/brunch.json`, `src/data/menu/translations.json`
+- 로스터리 페이지: `src/pages/roastery.astro` (원두·드립백 가격은 웹 메뉴 데이터에서 자동 반영)
+- 공지 팝업: `src/data/notice.yaml`
 - 이미지: `public/images/` (같은 파일명으로 덮어쓰면 즉시 반영)
+- SEO/GEO: `src/layouts/BaseLayout.astro`, `src/pages/llms.txt.ts`, `public/robots.txt`, `public/sitemap.xml`
 
 ## 배포
 
