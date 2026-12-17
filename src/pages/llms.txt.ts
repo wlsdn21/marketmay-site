@@ -7,7 +7,7 @@ const { sections, options, decafPrice, formatPrice } = getMenu('ko');
 const lines: string[] = [
   '# 마켓메이 (market may)',
   '',
-  '> 구미 금오산 공원로에 자리한 카페. 직접 볶은 커피와 빵, 브런치를 즐길 수 있습니다.',
+  '> 구미 금오산 공원로에 자리한 로스터리 카페. 직접 로스팅한 원두로 커피를 내리고, 빵과 브런치를 즐길 수 있습니다. 원두와 드립백도 판매합니다.',
   '',
   '## 기본 정보',
   '',

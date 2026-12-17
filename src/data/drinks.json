@@ -17,6 +17,13 @@
       {"id": "affogato", "name": "아포가또", "price": 6500, "detail": "하겐다즈"},
       {"id": "marocchino", "name": "마로치노", "price": 6800, "signature": true, "hotOnly": true, "detail": "벨기에 다크 초콜릿 슬라이스가 가득 올라간 진한 초코맛 카푸치노"}
     ]},
+    {"id": "beans", "name": "원두 · 드립백", "english": "Beans & Drip Bags", "items": [
+      {"id": "rich-black-dripbag-8", "name": "리치블랙 드립백 8개입", "price": 13000},
+      {"id": "decaf-dripbag-8", "name": "디카페인 드립백 8개입", "price": 14000},
+      {"id": "rich-black-beans-200g", "name": "리치블랙 원두 200g", "price": 14000},
+      {"id": "rich-black-beans-1kg", "name": "리치블랙 원두 1kg", "price": 45000},
+      {"id": "decaf-beans-200g", "name": "디카페인 원두 200g", "price": 16000}
+    ]},
     {"id": "fruit", "name": "에이드 · 과일차", "english": "Ade & Fruit Tea", "items": [
       {"id": "omija-ade", "name": "문경 오미자 에이드", "price": 6700},
       {"id": "lemon-ade", "name": "생 레몬 에이드", "price": 6700},

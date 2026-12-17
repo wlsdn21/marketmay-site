@@ -1,0 +1,86 @@
+---
+import { getMenu } from '../lib/menu';
+
+const beans = getMenu('ko').sections.find(section => section.id === 'beans');
+const hasBeans = !!beans && beans.items.length > 0;
+---
+<section class="roastery" aria-labelledby="roastery-title">
+  <div class="container roastery-inner">
+    <div class="label">ROASTERY</div>
+    <h2 id="roastery-title" class="roastery-title">roastery</h2>
+    <p class="roastery-lead">금오산 아래에서 직접 원두를 로스팅합니다.</p>
+    <p class="roastery-body">
+      마켓메이는 직접 로스팅한 원두로 커피를 내리는 로스터리 카페입니다.
+      매장에서 사용하는 원두를 그대로 리치블랙 원두와 드립백으로 만나보실 수 있고,
+      디카페인 원두와 드립백도 함께 준비하고 있습니다.
+    </p>
+    {hasBeans && (
+      <ul class="roastery-list">
+        {beans!.items.map(item => (
+          <li>
+            <span class="roastery-name">{item.name}</span>
+            <span class="roastery-price">{item.price.toLocaleString('ko-KR')}원</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+.roastery {
+  padding: var(--space-section) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.roastery-inner {
+  text-align: center;
+}
+.roastery-title {
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--brand);
+  margin: 8px 0 20px;
+}
+.roastery-lead {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 auto 14px;
+}
+.roastery-body {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text-mute);
+  word-break: keep-all;
+}
+.roastery-list {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.roastery-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  text-align: left;
+}
+.roastery-name {
+  color: var(--text);
+}
+.roastery-price {
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .roastery-list li { font-size: 13px; }
+}
+</style>

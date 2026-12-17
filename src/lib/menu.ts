@@ -22,17 +22,17 @@ const koreanDetails: Record<string, string> = {
   belgian: '우유에 녹인 벨지안 다크초콜릿',
 };
 const korean: Translation = {
-  title: '마켓메이 메뉴', description: '마켓메이 커피, 음료와 브런치 메뉴 및 가격.',
+  title: '마켓메이 메뉴', description: '마켓메이 커피, 음료, 브런치와 원두·드립백 메뉴 및 가격.',
   menuHeading: '메뉴',
-  menuTagline: '브런치 · 커피 · 음료',
+  menuTagline: '브런치 · 커피 · 음료 · 원두',
   languageLabel: '메뉴 언어', navLabel: '메뉴 종류 바로가기',
   decaf: '모든 커피 디카페인 변경', freeChange: '무료', free: '무료',
   optionsTitle: '커피 추가 옵션', hotOnly: 'HOT ONLY', brunchOrderNote: '브런치는 오후 3시까지 주문 가능합니다.', newLabel: '신메뉴',
-  sections: { coffee: ['커피', '커피'], fruit: ['에이드 · 과일차', '에이드·차'], tea: ['티 · 밀크티', '티'], drinks: ['라떼 · 음료', '라떼·음료'], brunch: ['브런치', '브런치'] },
+  sections: { coffee: ['커피', '커피'], beans: ['원두 · 드립백', '원두·드립백'], fruit: ['에이드 · 과일차', '에이드·차'], tea: ['티 · 밀크티', '티'], drinks: ['라떼 · 음료', '라떼·음료'], brunch: ['브런치', '브런치'] },
   items: {}, options: {},
 };
 
-const sectionOrder = ['brunch', 'coffee', 'drinks', 'fruit', 'tea'];
+const sectionOrder = ['brunch', 'coffee', 'beans', 'drinks', 'fruit', 'tea'];
 export const webSections = [
   ...drinks.sections,
   brunch,

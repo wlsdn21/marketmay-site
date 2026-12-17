@@ -4,16 +4,16 @@ import brunch from '../data/brunch.json';
 import { getMenu, languages } from './menu';
 const available = [
   ...brunch.items,
-  ...['coffee', 'drinks', 'fruit', 'tea'].flatMap(id => drinks.sections.find(section => section.id === id)!.items),
+  ...['coffee', 'beans', 'drinks', 'fruit', 'tea'].flatMap(id => drinks.sections.find(section => section.id === id)!.items),
 ];
 describe('multilingual QR menu', () => {
   for (const language of languages) {
     it(language.code + ': translates the full menu while preserving prices and conditions', () => {
       const menu = getMenu(language.code);
-      expect(menu.sections.map(section => section.id)).toEqual(['brunch', 'coffee', 'drinks', 'fruit', 'tea']);
+      expect(menu.sections.map(section => section.id)).toEqual(['brunch', 'coffee', 'beans', 'drinks', 'fruit', 'tea']);
       const items = menu.sections.flatMap(section => section.items);
       expect(items.map(item => [item.id, item.price])).toEqual(available.map(item => [item.id, item.price]));
-      expect(items).toHaveLength(43);
+      expect(items).toHaveLength(48);
       expect(items.filter(item => item.id === 'ginger-tea' || item.id === 'ginger-latte').map(item => [item.id, item.name, item.price])).toEqual(
         language.code === 'ko'
           ? [['ginger-tea', '생강차', 6700], ['ginger-latte', '생강라떼', 6700]]

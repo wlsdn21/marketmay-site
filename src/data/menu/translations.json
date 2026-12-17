@@ -1,9 +1,9 @@
 {
   "en": {
     "title": "MARKET MAY Menu",
-    "description": "Coffee, drinks, brunch, prices and add-ons at MARKET MAY.",
+    "description": "Coffee, drinks, brunch, beans and drip bags at MARKET MAY.",
     "menuHeading": "Menu",
-    "menuTagline": "Brunch · Coffee · Drinks",
+    "menuTagline": "Brunch · Coffee · Drinks · Beans",
     "languageLabel": "Menu language",
     "navLabel": "Jump to a category",
     "decaf": "Decaf available for all coffees",
@@ -17,6 +17,10 @@
       "coffee": [
         "Coffee",
         "Coffee"
+      ],
+      "beans": [
+        "Beans & Drip Bags",
+        "Beans"
       ],
       "fruit": [
         "Fruit Sodas & Fruit Teas",
@@ -196,6 +200,21 @@
       },
       "gorgonzola-pizza": {
         "name": "Gorgonzola Cheese Pizza"
+      },
+      "rich-black-dripbag-8": {
+        "name": "Rich Black Drip Bags (8-pack)"
+      },
+      "decaf-dripbag-8": {
+        "name": "Decaf Drip Bags (8-pack)"
+      },
+      "rich-black-beans-200g": {
+        "name": "Rich Black Whole Beans 200g"
+      },
+      "rich-black-beans-1kg": {
+        "name": "Rich Black Whole Beans 1kg"
+      },
+      "decaf-beans-200g": {
+        "name": "Decaf Whole Beans 200g"
       }
     }
   }
