@@ -4,7 +4,10 @@ import { info } from '../lib/data';
 <footer class="footer">
   <div class="container footer-inner">
     <span class="copy">© 2026 {info.name}</span>
-    <a class="ig" href={info.instagram} target="_blank" rel="noopener">@market.may_</a>
+    <span class="footer-links">
+      <a href="/roastery/">로스터리</a>
+      <a class="ig" href={info.instagram} target="_blank" rel="noopener">@market.may_</a>
+    </span>
   </div>
 </footer>
 
@@ -21,7 +24,12 @@ import { info } from '../lib/data';
   font-size: 13px;
   color: var(--text-mute);
 }
-.ig:hover { color: var(--brand); }
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-links a:hover { color: var(--brand); }
 @media (max-width: 480px) {
   .footer-inner { flex-direction: column; gap: 12px; }
 }
